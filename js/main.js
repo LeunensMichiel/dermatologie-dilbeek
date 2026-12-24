@@ -1,33 +1,18 @@
 const notification = document.querySelector('.notification');
 const notificationButton = document.querySelector('#notification-close');
-const scrollDownChevron = document.querySelector('#scroll_down');
-const cardsSection = document.querySelector('#section_cards');
 
 notificationButton.addEventListener('click', () => {
-  setTimeout(function () {
-    if (notification.classList.contains('notification--hidden')) {
-      notification.style.display = 'none';
-    } else {
-      notification.style.display = 'flex';
-    }
-  }, 150);
-  notification.classList.toggle('notification--hidden');
+  notification.classList.add('notification--hidden');
 });
 
-let done = false;
-window.onscroll = () => {
-  const scrollLimit = window.innerHeight / 2;
-  if (!done && window.scrollY >= scrollLimit) {
-    done = true;
+// Show the notice once, after the visitor has scrolled past half a screen.
+const showNotification = () => {
+  if (window.scrollY < window.innerHeight / 2) return;
 
-    setTimeout(function () {
-      notification.classList.toggle('notification--hidden');
-    }, 500);
-  }
+  window.removeEventListener('scroll', showNotification);
+  setTimeout(() => {
+    notification.classList.remove('notification--hidden');
+  }, 500);
 };
 
-scrollDownChevron.addEventListener('click', () => {
-  cardsSection.scrollIntoView({
-    behavior: 'smooth',
-  });
-});
+window.addEventListener('scroll', showNotification, { passive: true });
