@@ -305,10 +305,6 @@ ul {
 
 /* NOTICE: booking conditions, read before choosing a doctor */
 .notice {
-  display: grid;
-  grid-template-columns: 1fr auto;
-  align-items: center;
-  gap: 1.75rem 4rem;
   margin-bottom: 2rem;
   padding: 2.75rem 3rem;
   border-radius: var(--radius);
@@ -316,10 +312,6 @@ ul {
     url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 428 373'%3E%3Cpath fill='%232d5a59' d='M208.16.04C292.81-.9 388.05 15.49 417.36 94.84 449.46 181.77 405.6 276.66 330.3 330.73 256.26 383.9 156.59 388.67 82.93 334.99 9.67 281.6-18.91 184.21 12.82 99.34 41.09 23.74 127.4.94 208.16.04Z'/%3E%3C/svg%3E")
     right -7rem center / 38rem auto no-repeat;
   color: var(--color-accent--light);
-}
-
-.notice :focus-visible {
-  outline-color: var(--color-white);
 }
 
 .notice__title {
@@ -334,16 +326,6 @@ ul {
 .notice__body p {
   max-width: 34em;
   text-wrap: pretty;
-}
-
-.notice__button {
-  gap: 0.75rem;
-}
-
-.notice__icon {
-  flex-shrink: 0;
-  width: 1.5rem;
-  height: 1.5rem;
 }
 
 .cards {
@@ -665,13 +647,11 @@ ul {
   }
 }
 
-/* Notice stacks once the button would squeeze the text */
+/* Notice: tighter padding, smaller leaf */
 @media screen and (max-width: 1000px) {
   .notice {
-    grid-template-columns: 1fr;
-    justify-items: start;
     padding: 2.25rem 2.5rem;
-    background-position: right -5rem bottom -16.25rem;
+    background-position: right -14rem center;
     background-size: 26rem auto;
   }
 }
@@ -897,18 +877,12 @@ ul {
     max-width: 28rem;
     margin: 0 auto 1.5rem;
     padding: 1.75rem 1.5rem 1.5rem;
-    background-position: center bottom -18.75rem;
+    background-position: center bottom -24.5rem;
     background-size: 30rem auto;
   }
 
   .notice__title {
     font-size: 1.75rem;
-  }
-
-  .notice__button {
-    justify-self: stretch;
-    padding-inline: 1.25rem;
-    text-align: left;
   }
 }
 
